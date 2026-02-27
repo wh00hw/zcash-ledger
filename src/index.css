@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal reset, letting MUI take over */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  /* Prevent body scroll if we use full height containers */
+}

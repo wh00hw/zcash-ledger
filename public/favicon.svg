@@ -1,0 +1,10 @@
+<svg width="64" height="64" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ear - Gray Outline (White/Light Gray for dark bg context usually, but standard favicon might need to be visible on white tabs too. Let's use a standard dark gray that works on both, or maybe the pink) -->
+    <!-- Actually, let's use the colors we established. -->
+    <path d="M50 20C60 20 67 28 67 40C67 55 57 65 45 65C40 65 37 60 37 60" stroke="#EAEAEA" stroke-width="5" stroke-linecap="round" />
+    <path d="M50 28C55 28 59 32 59 40C59 45 55 50 53 50" stroke="#EAEAEA" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Mouth/Lips - Separated Pink Strokes -->
+    <path d="M12 37 Q25 25 38 37" stroke="#F4C2C2" stroke-width="8" stroke-linecap="round" fill="none" />
+    <path d="M16 46 Q26 56 36 46" stroke="#F4C2C2" stroke-width="8" stroke-linecap="round" fill="none" />
+</svg>

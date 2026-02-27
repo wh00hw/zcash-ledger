@@ -1,0 +1,68 @@
+services:
+  # --- APP (Backend + Frontend Static) ---
+  app:
+    build:
+      context: .
+      args:
+        - VITE_WALLETCONNECT_PROJECT_ID
+        - VITE_SERVER_URL
+    container_name: eavesdrop_app
+    restart: unless-stopped
+    # IMPORTANT: network_mode: host is CRITICAL for Mediasoup performance & UDP port handling
+    # It bypasses Docker NAT, allowing direct access to UDP ports 4000-4999 on the host.
+    network_mode: host
+    environment:
+      - NODE_ENV=production
+      - SERVER_PORT=${SERVER_PORT:-3000}
+      - REDIS_URL=redis://localhost:6379
+      - MEDIASOUP_LISTEN_IP=0.0.0.0
+      # In Production, this MUST be the Public IP. We'll set it in .env or via script.
+      # For local dev, 127.0.0.1 is fine.
+      - MEDIASOUP_ANNOUNCED_IP=${MEDIASOUP_ANNOUNCED_IP:-127.0.0.1}
+      - MEDIASOUP_MIN_PORT=${MEDIASOUP_MIN_PORT:-4000}
+      - MEDIASOUP_MAX_PORT=${MEDIASOUP_MAX_PORT:-4999}
+      - VITE_SERVER_URL
+      - JWT_SECRET
+      - TIPPING_CONTRACT_ADDRESS
+      - AVAX_RPC_URL
+    depends_on:
+      - redis
+
+  # --- REDIS ---
+  redis:
+    image: redis:alpine
+    container_name: eavesdrop_redis
+    restart: unless-stopped
+    # SECURITY: Since we use network_mode: host, we MUST bind Redis to localhost
+    # to prevent external access via the public IP.
+    command: redis-server --bind 127.0.0.1
+    network_mode: host # Since app uses host, redis must be accessible on localhost
+    volumes:
+      - redis_data:/data
+
+  # --- NGINX (Reverse Proxy & SSL) ---
+  # Only needed if you want Nginx to handle SSL termination in front of Node
+  # If using network_mode: host, ensure Nginx listens on 80/443 of the HOST.
+  nginx:
+    image: nginx:alpine
+    container_name: eavesdrop_nginx
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    depends_on:
+      - app
+
+  # --- CERTBOT (SSL Auto-Renewal) ---
+  certbot:
+    image: certbot/certbot
+    container_name: eavesdrop_certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+volumes:
+  redis_data:

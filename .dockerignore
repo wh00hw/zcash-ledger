@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+.env*
+.openzeppelin
+artifacts
+cache
+test
+*.md
+TODO

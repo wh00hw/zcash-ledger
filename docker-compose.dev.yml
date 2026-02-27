@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        - VITE_SERVER_URL=http://localhost:3000
+        - VITE_WALLETCONNECT_PROJECT_ID=${VITE_WALLETCONNECT_PROJECT_ID}
+    container_name: eavesdrop_app_dev
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - NODE_ENV=development
+      - SERVER_PORT=3000
+      - REDIS_URL=redis://localhost:6379
+      - MEDIASOUP_LISTEN_IP=0.0.0.0
+      - MEDIASOUP_ANNOUNCED_IP=127.0.0.1
+      - MEDIASOUP_MIN_PORT=4000
+      - MEDIASOUP_MAX_PORT=4999
+      - JWT_SECRET=${JWT_SECRET:-dev-secret}
+      - TIPPING_CONTRACT_ADDRESS=${TIPPING_CONTRACT_ADDRESS}
+      - AVAX_RPC_URL=${AVAX_RPC_URL:-https://api.avax-test.network/ext/bc/C/rpc}
+      - VITE_SERVER_URL=http://localhost:3000
+
+  redis:
+    image: redis:alpine
+    container_name: eavesdrop_redis_dev
+    restart: unless-stopped
+    command: redis-server --bind 127.0.0.1
+    network_mode: host
+    volumes:
+      - redis_dev_data:/data
+
+volumes:
+  redis_dev_data:
