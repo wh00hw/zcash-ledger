@@ -65,16 +65,5 @@ services:
       - ./certbot/www:/var/www/certbot
     entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot --webroot-path=/var/www/certbot; sleep 12h & wait $${!}; done;'"
 
-  # --- NGINX SSL RELOAD (reloads nginx twice daily to pick up renewed certs) ---
-  nginx-reload:
-    image: docker:cli
-    container_name: eavesdrop_nginx_reload
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    entrypoint: "/bin/sh -c 'while true; do sleep 12h; docker exec eavesdrop_nginx nginx -s reload 2>/dev/null || true; done'"
-    depends_on:
-      - nginx
-
 volumes:
   redis_data:

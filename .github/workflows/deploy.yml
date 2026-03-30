@@ -19,13 +19,21 @@ jobs:
         command_timeout: 80m
         script: |
           cd ~/eavesdrop
-          
+
           # Pull latest changes
           git pull origin master
-          
+
           # Rebuild and restart containers
           # Docker layer caching makes this fast for JS changes
           docker compose up -d --build
-          
+
+          # Renew SSL cert if needed and reload nginx to pick up new certs
+          docker compose run --rm certbot certbot renew --webroot --webroot-path=/var/www/certbot || true
+          docker exec eavesdrop_nginx nginx -s reload || true
+
+          # Set up cron for automatic SSL renewal + nginx reload (idempotent)
+          CRON_JOB="0 3 * * * cd $HOME/eavesdrop && docker compose run --rm certbot certbot renew --webroot --webroot-path=/var/www/certbot && docker exec eavesdrop_nginx nginx -s reload"
+          (crontab -l 2>/dev/null | grep -v "certbot renew"; echo "$CRON_JOB") | crontab -
+
           # Clean up old images to save disk space
           ./scripts/cleanup-docker.sh
