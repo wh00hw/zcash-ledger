@@ -5,8 +5,7 @@ WORKDIR /app
 # Install build dependencies for native modules (mediasoup)
 RUN apk add --no-cache python3 py3-pip make g++ linux-headers
 
-# Install dependencies (Frontend & Backend merged strategy or monorepo)
-# Copy putting package files first for better caching
+# Install dependencies (cache layer - only rebuilds when package files change)
 COPY package*.json ./
 RUN npm install --legacy-peer-deps
 
@@ -16,16 +15,20 @@ COPY . .
 # Build Frontend (Vite)
 RUN npm run build
 
+# Prune dev dependencies so we can copy clean node_modules to runner
+RUN npm prune --production --legacy-peer-deps
+
 # --- PRODUCTION RUNNER ---
 FROM node:22-alpine AS runner
 
 WORKDIR /app
 
-# Install runtime dependencies for mediasoup
-RUN apk add --no-cache python3 py3-pip make g++ linux-headers
+# Install only runtime native libs (no compiler toolchain needed)
+RUN apk add --no-cache python3
 
-COPY package*.json ./
-RUN npm install --production --legacy-peer-deps
+# Copy production node_modules from builder (avoids second npm install)
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package*.json ./
 
 # Copy built frontend assets from builder
 COPY --from=builder /app/dist ./dist
@@ -40,7 +43,7 @@ ENV MEDIASOUP_LISTEN_PORT=4000
 ENV MEDIASOUP_MIN_PORT=4000
 ENV MEDIASOUP_MAX_PORT=4999
 
-# Fix permissions for the node user (Recursively own /app)
+# Fix permissions for the node user
 RUN chown -R node:node /app
 
 # Switch to non-root user for security
@@ -51,5 +54,5 @@ EXPOSE 3000
 # Expose Mediasoup UDP range (Documentation only, network_mode: host recommended)
 EXPOSE 4000-4999/udp
 
-# Start command (Starts serving frontend static files + API via Express)
+# Start command
 CMD ["node", "server/index.js"]
