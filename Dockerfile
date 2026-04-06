@@ -12,6 +12,10 @@ RUN npm install --legacy-peer-deps
 # Copy source code
 COPY . .
 
+# Vite build-time env variables (passed via docker-compose build args)
+ARG VITE_WALLETCONNECT_PROJECT_ID
+ARG VITE_SERVER_URL
+
 # Build Frontend (Vite)
 RUN npm run build
 

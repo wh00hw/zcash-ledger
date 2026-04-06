@@ -28,7 +28,9 @@ jobs:
           docker compose up -d --build
 
           # Renew SSL cert if needed and reload nginx to pick up new certs
+          docker compose stop certbot
           docker compose run --rm certbot certbot renew --webroot --webroot-path=/var/www/certbot || true
+          docker compose start certbot
           docker exec eavesdrop_nginx nginx -s reload || true
 
           # Set up cron for automatic SSL renewal + nginx reload (idempotent)

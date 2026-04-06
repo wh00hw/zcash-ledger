@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF6F0"/>
+      <stop offset="100%" stop-color="#FAF0E6"/>
+    </linearGradient>
+    <!-- Card shadow -->
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000012"/>
+    </filter>
+    <!-- Glow for blockchain -->
+    <filter id="glow">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#E8443080"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bg)" rx="16"/>
+
+  <!-- Header -->
+  <text x="60" y="42" font-size="11" fill="#B8A08A" font-weight="600" letter-spacing="2">SLIDE 07</text>
+  <text x="600" y="42" font-size="13" fill="#2D2A26" font-weight="700" text-anchor="middle" letter-spacing="1">Architecture</text>
+  <rect x="1080" y="24" width="72" height="28" rx="14" fill="#D4E8D0" opacity="0.7"/>
+  <text x="1116" y="43" font-size="10" fill="#4A7C4F" text-anchor="middle" font-weight="600">~30 sec</text>
+
+  <!-- Divider -->
+  <line x1="60" y1="58" x2="1140" y2="58" stroke="#E8DDD0" stroke-width="1"/>
+
+  <!-- ==================== CLIENT LAYER ==================== -->
+  <text x="80" y="95" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">CLIENT</text>
+
+  <!-- Wallet -->
+  <rect x="80" y="110" width="140" height="72" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="150" y="140" font-size="20" text-anchor="middle">🔐</text>
+  <text x="150" y="160" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">Wallet Login</text>
+  <text x="150" y="174" font-size="9" fill="#A09080" text-anchor="middle">Web3Modal · MetaMask</text>
+
+  <!-- React Frontend -->
+  <rect x="260" y="110" width="200" height="72" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="360" y="140" font-size="20" text-anchor="middle">⚛️</text>
+  <text x="360" y="160" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">React Frontend</text>
+  <text x="360" y="174" font-size="9" fill="#A09080" text-anchor="middle">Room UI · Chat · Tipping Panel</text>
+
+  <!-- Voice Distortion -->
+  <rect x="500" y="110" width="160" height="72" rx="12" fill="#FFF5F0" filter="url(#shadow)"/>
+  <text x="580" y="140" font-size="20" text-anchor="middle">🎭</text>
+  <text x="580" y="160" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">Voice Distortion</text>
+  <text x="580" y="174" font-size="9" fill="#C87060" text-anchor="middle">Tone.js · Per-speaker pitch</text>
+
+  <!-- ==================== SIGNALING LAYER ==================== -->
+  <text x="80" y="225" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">SIGNALING</text>
+
+  <!-- Arrow: Frontend → Socket.IO -->
+  <line x1="360" y1="182" x2="360" y2="240" stroke="#D4C8B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="356,236 360,244 364,236" fill="#D4C8B8"/>
+
+  <!-- Socket.IO -->
+  <rect x="260" y="240" width="200" height="56" rx="12" fill="#2D2A26" filter="url(#shadow)"/>
+  <text x="360" y="266" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">Socket.IO</text>
+  <text x="360" y="282" font-size="9" fill="#A09890" text-anchor="middle">Real-time events · Room signaling</text>
+
+  <!-- ==================== SERVER LAYER ==================== -->
+  <text x="80" y="340" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">SERVER</text>
+
+  <!-- Arrow: Socket.IO → Backend -->
+  <line x1="360" y1="296" x2="360" y2="352" stroke="#D4C8B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="356,348 360,356 364,348" fill="#D4C8B8"/>
+
+  <!-- Express Backend -->
+  <rect x="220" y="355" width="280" height="72" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <text x="360" y="382" font-size="20" text-anchor="middle">🖥️</text>
+  <text x="360" y="402" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">Express Backend</text>
+  <text x="360" y="416" font-size="9" fill="#A09080" text-anchor="middle">Room mgmt · Auth · Zero-log privacy</text>
+
+  <!-- ==================== MEDIA LAYER ==================== -->
+  <text x="700" y="225" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">MEDIA</text>
+
+  <!-- mediasoup SFU -->
+  <rect x="700" y="240" width="200" height="72" rx="12" fill="#F0F4FF" filter="url(#shadow)"/>
+  <text x="800" y="268" font-size="20" text-anchor="middle">📡</text>
+  <text x="800" y="290" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">mediasoup SFU</text>
+  <text x="800" y="304" font-size="9" fill="#6070A0" text-anchor="middle">WebRTC · Opus 48kHz · Router/room</text>
+
+  <!-- Arrow: Voice Distortion ↔ mediasoup -->
+  <line x1="660" y1="146" x2="700" y2="146" stroke="#D4C8B8" stroke-width="1"/>
+  <line x1="700" y1="146" x2="700" y2="240" stroke="#D4C8B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="696,236 700,244 704,236" fill="#D4C8B8"/>
+  <text x="710" y="195" font-size="8" fill="#A09080" transform="rotate(90, 710, 195)">audio stream</text>
+
+  <!-- Arrow: Backend ↔ mediasoup -->
+  <line x1="500" y1="391" x2="600" y2="391" stroke="#D4C8B8" stroke-width="1"/>
+  <line x1="600" y1="391" x2="600" y2="276" stroke="#D4C8B8" stroke-width="1"/>
+  <line x1="600" y1="276" x2="700" y2="276" stroke="#D4C8B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="696,272 704,276 696,280" fill="#D4C8B8"/>
+
+  <!-- ==================== STATE LAYER ==================== -->
+  <text x="80" y="475" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">STATE</text>
+
+  <!-- Arrow: Backend → Redis -->
+  <line x1="310" y1="427" x2="310" y2="488" stroke="#D4C8B8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="306,484 310,492 314,484" fill="#D4C8B8"/>
+
+  <!-- Redis -->
+  <rect x="220" y="490" width="200" height="72" rx="12" fill="#FFF0F0" filter="url(#shadow)"/>
+  <text x="320" y="520" font-size="20" text-anchor="middle">🗄️</text>
+  <text x="320" y="540" font-size="11" fill="#2D2A26" font-weight="700" text-anchor="middle">Redis</text>
+  <text x="320" y="554" font-size="9" fill="#C06060" text-anchor="middle">Sessions · Rooms · Chat · Tips cache</text>
+
+  <!-- ==================== BLOCKCHAIN LAYER ==================== -->
+  <text x="700" y="400" font-size="10" fill="#B8A08A" font-weight="600" letter-spacing="2">BLOCKCHAIN</text>
+
+  <!-- Avalanche / Smart Contract -->
+  <rect x="700" y="415" width="280" height="100" rx="16" fill="#FFFFFF" stroke="#E84430" stroke-width="1.5" filter="url(#glow)"/>
+
+  <!-- Avalanche logo placeholder (triangle) -->
+  <polygon points="740,450 752,470 728,470" fill="#E84430"/>
+  <text x="770" y="448" font-size="11" fill="#2D2A26" font-weight="700">Avalanche C-Chain</text>
+  <text x="770" y="464" font-size="9" fill="#A09080">Fuji Testnet · 43113</text>
+
+  <line x1="720" y1="478" x2="960" y2="478" stroke="#F0E0D8" stroke-width="1"/>
+
+  <text x="740" y="497" font-size="10" fill="#2D2A26" font-weight="600">EavesdropTipping.sol</text>
+  <text x="740" y="510" font-size="8" fill="#A09080">UUPS Upgradeable · 10% platform fee</text>
+
+  <!-- Tip flow -->
+  <text x="900" y="440" font-size="9" fill="#E84430" font-weight="600" text-anchor="middle">tip()</text>
+  <text x="900" y="454" font-size="9" fill="#A09080" text-anchor="middle">↓ AVAX</text>
+  <text x="900" y="497" font-size="9" fill="#4A7C4F" font-weight="600" text-anchor="middle">withdraw()</text>
+  <text x="900" y="510" font-size="9" fill="#A09080" text-anchor="middle">↑ organizer</text>
+
+  <!-- Arrow: Frontend → Blockchain (client-signed tx) -->
+  <line x1="460" y1="140" x2="480" y2="140" stroke="#E84430" stroke-width="1" opacity="0.4"/>
+  <line x1="480" y1="140" x2="1060" y2="140" stroke="none"/>
+  <!-- Curved path from frontend to blockchain -->
+  <path d="M 460 146 L 1060 146 L 1060 440 L 980 440" fill="none" stroke="#E84430" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <polygon points="984,436 976,440 984,444" fill="#E84430" opacity="0.5"/>
+  <text x="1070" y="300" font-size="8" fill="#E84430" font-weight="500" transform="rotate(90, 1070, 300)">client-signed tx</text>
+
+  <!-- Arrow: Backend → Blockchain (verify) -->
+  <path d="M 500 406 L 620 406 L 620 460 L 700 460" fill="none" stroke="#E84430" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <text x="640" y="454" font-size="8" fill="#E84430" opacity="0.6">verify</text>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="80" y="590" width="440" height="60" rx="10" fill="#FFF8F0" opacity="0.8"/>
+  <text x="100" y="612" font-size="9" fill="#B8A08A" font-weight="600" letter-spacing="1">KEY FLOWS</text>
+
+  <!-- Legend items -->
+  <line x1="100" y1="632" x2="130" y2="632" stroke="#2D2A26" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="138" y="636" font-size="9" fill="#2D2A26">Signaling (Socket.IO)</text>
+
+  <line x1="270" y1="632" x2="300" y2="632" stroke="#E84430" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>
+  <text x="308" y="636" font-size="9" fill="#2D2A26">On-chain tx (client-signed)</text>
+
+  <!-- Privacy badge -->
+  <rect x="700" y="545" width="280" height="44" rx="10" fill="#2D2A26"/>
+  <text x="840" y="565" font-size="10" fill="#FFFFFF" font-weight="600" text-anchor="middle">🛡️  Zero-Log Privacy</text>
+  <text x="840" y="579" font-size="8" fill="#A09890" text-anchor="middle">IPs stripped · No identity storage · Ephemeral rooms</text>
+
+  <!-- Max speakers badge -->
+  <rect x="700" y="355" width="120" height="30" rx="8" fill="#FFF8F0" filter="url(#shadow)"/>
+  <text x="760" y="375" font-size="9" fill="#2D2A26" font-weight="600" text-anchor="middle">Max 3 speakers</text>
+
+</svg>
