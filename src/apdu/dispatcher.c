@@ -37,6 +37,9 @@
 #include "../crypto/fr.h"
 #include "../crypto/prf.h"
 #include "../crypto/key.h"
+#ifdef ORCHARD
+#include "../hwp/handler.h"
+#endif
 
 #define MOVE_FIELD(s,field) memmove(&s.field, p, sizeof(s.field)); p += sizeof(s.field);
 #define TRANSPARENT_OUT_LEN (8+1+20)
@@ -390,6 +393,13 @@ int apdu_dispatcher(const command_t *cmd) {
                 return io_send_sw(SW_WRONG_DATA_LENGTH);
             reset_app();
             return io_send_sw(SW_OK);
+
+        case HWP_MSG:
+            #ifdef ORCHARD
+            return hwp_handle_apdu(cmd);
+            #else
+            return io_send_sw(SW_INS_NOT_SUPPORTED);
+            #endif
 
 #ifdef TEST
         case TEST_SAPLING_SIGN:

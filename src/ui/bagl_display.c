@@ -163,4 +163,15 @@ int ui_confirm_fee(int64_t fee) {
     return 0;
 }
 
+#ifdef ORCHARD
+int ui_confirm_hwp_sign(action_validate_cb callback, int64_t fee) {
+    g_validate_callback = callback;
+
+    format_amount(fee);
+
+    ux_flow_init(0, ux_confirm_fee_flow, NULL);
+    return 0;
+}
+#endif
+
 #endif

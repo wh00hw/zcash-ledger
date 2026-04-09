@@ -65,6 +65,7 @@ typedef enum {
     GET_PROOFGEN_KEY = 0x09,
     HAS_ORCHARD = 0x0A,
     INIT_TX = 0x10,
+    HWP_MSG = 0x40,         /// HWP v2 protocol message (Orchard only)
     CHANGE_STAGE = 0x11,
     ADD_T_IN = 0x12,
     ADD_T_OUT = 0x13,

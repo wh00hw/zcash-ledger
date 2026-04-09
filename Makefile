@@ -101,6 +101,7 @@ LDLIBS  += -lm -lgcc -lc
 include $(BOLOS_SDK)/Makefile.glyphs
 
 APP_SOURCE_PATH += src
+CFLAGS += -Ilib/libzcash-orchard-c/include
 SDK_SOURCE_PATH += lib_stusb lib_stusb_impl
 
 ifneq ($(TARGET_NAME),TARGET_STAX)

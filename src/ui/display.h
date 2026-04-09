@@ -21,3 +21,10 @@ int ui_confirm_t_out(t_out_t *s_out);
 int ui_confirm_s_out(s_out_t *s_out);
 int ui_confirm_o_out(o_action_t *action);
 int ui_confirm_fee(int64_t fee);
+
+#ifdef ORCHARD
+/**
+ * Display fee for HWP signing confirmation with custom callback.
+ */
+int ui_confirm_hwp_sign(action_validate_cb callback, int64_t fee);
+#endif
