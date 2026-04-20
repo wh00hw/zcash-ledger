@@ -3,7 +3,7 @@ name: Deploy to Production
 on:
   push:
     branches:
-      - master
+      - dev
 
 jobs:
   deploy:
@@ -21,7 +21,7 @@ jobs:
           cd ~/eavesdrop
 
           # Pull latest changes
-          git pull origin master
+          git pull origin dev
 
           # Rebuild and restart containers
           # Docker layer caching makes this fast for JS changes
