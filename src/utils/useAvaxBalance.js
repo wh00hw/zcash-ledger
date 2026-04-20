@@ -1,21 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useWeb3ModalAccount, useWeb3ModalProvider } from '@web3modal/ethers/react';
-import { BrowserProvider, formatEther } from 'ethers';
+import { useWeb3ModalAccount } from '@web3modal/ethers/react';
+import { JsonRpcProvider, formatEther } from 'ethers';
+import { TIPPING_CHAIN_ID } from './tippingChain';
+
+const RPC_BY_CHAIN = {
+    43113: 'https://api.avax-test.network/ext/bc/C/rpc',
+    43114: 'https://api.avax.network/ext/bc/C/rpc'
+};
 
 export function useAvaxBalance({ pollMs = 30000 } = {}) {
     const { address, isConnected } = useWeb3ModalAccount();
-    const { walletProvider } = useWeb3ModalProvider();
     const [balance, setBalance] = useState(null);
     const [loading, setLoading] = useState(false);
 
     const refresh = useCallback(async () => {
-        if (!address || !walletProvider || !isConnected) {
+        if (!address || !isConnected) {
             setBalance(null);
+            return;
+        }
+        const rpcUrl = RPC_BY_CHAIN[TIPPING_CHAIN_ID];
+        if (!rpcUrl) {
+            console.warn(`[useAvaxBalance] no RPC for chain ${TIPPING_CHAIN_ID}`);
             return;
         }
         setLoading(true);
         try {
-            const provider = new BrowserProvider(walletProvider);
+            const provider = new JsonRpcProvider(rpcUrl);
             const bal = await provider.getBalance(address);
             setBalance(bal);
         } catch (e) {
@@ -23,7 +33,7 @@ export function useAvaxBalance({ pollMs = 30000 } = {}) {
         } finally {
             setLoading(false);
         }
-    }, [address, walletProvider, isConnected]);
+    }, [address, isConnected]);
 
     useEffect(() => {
         refresh();

@@ -11,6 +11,7 @@ import {
 import FloatingTipButton from './FloatingTipButton';
 import TippingBottomSheet from './TippingBottomSheet';
 import { useTheme, alpha } from '@mui/material/styles';
+import { ensureTippingChain, TIPPING_CHAIN_ID } from '../utils/tippingChain';
 
 const TippingPanel = React.forwardRef((
     {
@@ -94,6 +95,7 @@ const TippingPanel = React.forwardRef((
                         setWithdrawStatus('error');
                         return;
                     }
+                    await ensureTippingChain(provider);
                     const txHash = await provider.request({
                         method: 'eth_sendTransaction',
                         params: [
@@ -177,6 +179,7 @@ const TippingPanel = React.forwardRef((
                         if (!provider) {
                             throw new Error('No wallet provider available. Please reconnect your wallet.');
                         }
+                        await ensureTippingChain(provider);
                         const txHash = await provider.request({
                             method: 'eth_sendTransaction',
                             params: [
