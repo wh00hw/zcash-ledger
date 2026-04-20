@@ -20,17 +20,33 @@ const CHAIN_DEFS = {
     }
 };
 
+function toChainIdNumber(value) {
+    if (value == null) return null;
+    if (typeof value === 'number') return value;
+    if (typeof value === 'bigint') return Number(value);
+    if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (trimmed.startsWith('0x') || trimmed.startsWith('0X')) {
+            return parseInt(trimmed, 16);
+        }
+        const n = Number(trimmed);
+        return Number.isNaN(n) ? null : n;
+    }
+    return null;
+}
+
 export async function ensureTippingChain(provider) {
     if (!provider) throw new Error('No wallet provider available.');
 
-    let currentChain;
+    let currentChainNum = null;
     try {
-        currentChain = await provider.request({ method: 'eth_chainId' });
+        const raw = await provider.request({ method: 'eth_chainId' });
+        currentChainNum = toChainIdNumber(raw);
     } catch (e) {
         console.warn('[ensureTippingChain] eth_chainId failed, continuing with switch', e);
     }
 
-    if (currentChain && currentChain.toLowerCase() === TIPPING_CHAIN_HEX.toLowerCase()) {
+    if (currentChainNum === TIPPING_CHAIN_ID) {
         return;
     }
 
