@@ -16,6 +16,8 @@ import { useTheme, alpha } from '@mui/material/styles';
 import { Close as CloseIcon, Wallet as WalletIcon } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatAddress } from '../utils/format';
+import AddFundsButton from './AddFundsButton';
+import { useAvaxBalance } from '../utils/useAvaxBalance';
 
 const QUICK_TIP_AMOUNTS = ['0.1', '0.5', '1.0'];
 
@@ -33,6 +35,8 @@ const TippingBottomSheet = ({
 }) => {
     const theme = useTheme();
     const [expanded, setExpanded] = useState(false);
+    const { balanceAvax, isZero, refresh: refreshBalance } = useAvaxBalance();
+    const hasInsufficientBalance = linkedWallet && balanceAvax != null && balanceAvax < 0.001;
 
     const handleSend = (amount) => {
         onSendTip(amount);
@@ -176,9 +180,16 @@ const TippingBottomSheet = ({
                         {/* Custom Amount */}
                         {linkedWallet && (
                             <Box>
-                                <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block', fontWeight: 600 }}>
-                                    Custom Amount
-                                </Typography>
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mb: 1 }}>
+                                    <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
+                                        Custom Amount
+                                    </Typography>
+                                    {balanceAvax != null && (
+                                        <Typography variant="caption" sx={{ fontSize: 11, color: isZero ? 'warning.main' : 'text.disabled' }}>
+                                            Balance: {balanceAvax.toFixed(3)} AVAX
+                                        </Typography>
+                                    )}
+                                </Box>
                                 <Box sx={{ display: 'flex', gap: 1.5 }}>
                                     <TextField
                                         placeholder="0.1"
@@ -235,6 +246,32 @@ const TippingBottomSheet = ({
                                         {isTipping ? <CircularProgress size={20} color="inherit" /> : 'Send'}
                                     </Button>
                                 </Box>
+                                {hasInsufficientBalance ? (
+                                    <Box
+                                        sx={{
+                                            mt: 2,
+                                            p: 1.5,
+                                            borderRadius: 2,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: 1,
+                                            bgcolor: alpha('#F4C2C2', 0.1),
+                                            border: `1px solid ${alpha('#F4C2C2', 0.3)}`
+                                        }}
+                                    >
+                                        <Typography variant="caption" sx={{ color: 'text.primary', fontSize: 12 }}>
+                                            You don't have enough AVAX to tip.
+                                        </Typography>
+                                        <AddFundsButton variant="link" label="Add funds" onSuccess={refreshBalance} />
+                                    </Box>
+                                ) : (
+                                    <Box sx={{ mt: 1.5, textAlign: 'center' }}>
+                                        <Typography variant="caption" color="text.disabled" sx={{ fontSize: 11 }}>
+                                            Need more AVAX? <AddFundsButton variant="link" label="Add funds" onSuccess={refreshBalance} />
+                                        </Typography>
+                                    </Box>
+                                )}
                             </Box>
                         )}
 

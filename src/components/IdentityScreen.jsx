@@ -4,6 +4,8 @@ import {
     Typography, Button, CircularProgress
 } from '@mui/material';
 import Logo from './Logo';
+import AddFundsButton from './AddFundsButton';
+import { useAvaxBalance } from '../utils/useAvaxBalance';
 import { useWeb3Modal, useWeb3ModalAccount, useWeb3ModalProvider } from '@web3modal/ethers/react';
 import { BrowserProvider } from 'ethers';
 import { motion } from 'framer-motion';
@@ -12,6 +14,7 @@ const IdentityScreen = ({ theme, onWalletLogin, isLoading }) => {
     const { open } = useWeb3Modal();
     const { address, isConnected } = useWeb3ModalAccount();
     const { walletProvider } = useWeb3ModalProvider();
+    const { isZero } = useAvaxBalance();
     const hasTriedAutoSign = useRef(false);
 
     const handleWalletClick = async () => {
@@ -193,6 +196,20 @@ const IdentityScreen = ({ theme, onWalletLogin, isLoading }) => {
                                 {isLoading ? <CircularProgress size={24} color="inherit" /> :
                                     isConnected ? "Sign In with Wallet" : "Sign In"}
                             </Button>
+
+                            {isConnected && isZero && (
+                                <Typography
+                                    variant="caption"
+                                    sx={{
+                                        display: 'block',
+                                        mt: 2.5,
+                                        color: 'text.secondary',
+                                        fontSize: 12
+                                    }}
+                                >
+                                    New to crypto? <AddFundsButton variant="link" label="Add funds" /> to get started.
+                                </Typography>
+                            )}
                         </CardContent>
                     </Card>
 

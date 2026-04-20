@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Typography, Button, IconButton, Paper, Stack, Container, Tabs, Tab, Badge, Dialog, DialogTitle, DialogContent, DialogActions, TextField, InputAdornment } from '@mui/material';
+import { Box, Typography, Button, IconButton, Paper, Stack, Container, Tabs, Tab, Badge, Dialog, DialogTitle, DialogContent, DialogActions, TextField, InputAdornment, Tooltip, Snackbar } from '@mui/material';
 import InfoIcon from '@mui/icons-material/Info';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import AddIcon from '@mui/icons-material/Add';
@@ -9,6 +9,8 @@ import MicIcon from '@mui/icons-material/Mic';
 import PersonIcon from '@mui/icons-material/Person';
 import PublicIcon from '@mui/icons-material/Public';
 import SearchIcon from '@mui/icons-material/Search';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import CheckIcon from '@mui/icons-material/Check';
 import RoomListItem from './RoomListItem';
 import Logo from '../Logo';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,6 +31,17 @@ const LobbyScreen = ({
     const [tabIndex, setTabIndex] = useState(2); // Default to "All" (2)
     const [showPrivacyInfo, setShowPrivacyInfo] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
+    const [addressCopied, setAddressCopied] = useState(false);
+
+    const handleCopyAddress = async () => {
+        if (!username) return;
+        try {
+            await navigator.clipboard.writeText(username);
+            setAddressCopied(true);
+        } catch (e) {
+            console.error('[LobbyScreen] clipboard copy failed', e);
+        }
+    };
 
     // Filter Rooms
     const myRooms = rooms.filter(r => r.creatorUserId === username);
@@ -86,9 +99,40 @@ const LobbyScreen = ({
                 </Box>
 
                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.secondary', display: 'block' }}>
-                        {formatAddress(username)}
-                    </Typography>
+                    <Tooltip title={addressCopied ? 'Copied!' : 'Click to copy full address'} arrow>
+                        <Box
+                            component="button"
+                            type="button"
+                            onClick={handleCopyAddress}
+                            sx={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 0.75,
+                                px: 1,
+                                py: 0.5,
+                                border: 'none',
+                                background: 'transparent',
+                                borderRadius: 1.5,
+                                cursor: 'pointer',
+                                color: 'text.secondary',
+                                transition: 'all 0.15s',
+                                '&:hover': {
+                                    bgcolor: 'rgba(255,255,255,0.05)',
+                                    color: 'text.primary'
+                                },
+                                '&:active': {
+                                    transform: 'scale(0.97)'
+                                }
+                            }}
+                        >
+                            <Typography variant="body2" sx={{ fontWeight: 600, fontFamily: 'monospace', fontSize: 13 }}>
+                                {formatAddress(username)}
+                            </Typography>
+                            {addressCopied
+                                ? <CheckIcon sx={{ fontSize: 14, color: 'success.main' }} />
+                                : <ContentCopyIcon sx={{ fontSize: 14, opacity: 0.6 }} />}
+                        </Box>
+                    </Tooltip>
                     <Box sx={{ display: 'flex', gap: 1 }}>
                         <IconButton onClick={() => setShowPrivacyInfo(true)} color="primary" size="small" title="Privacy Info">
                             <InfoIcon fontSize="small" />
@@ -99,6 +143,13 @@ const LobbyScreen = ({
                     </Box>
                 </Box>
             </Box>
+            <Snackbar
+                open={addressCopied}
+                autoHideDuration={2000}
+                onClose={() => setAddressCopied(false)}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+                message="Address copied to clipboard"
+            />
 
             {/* CREATE CTA */}
             <Paper

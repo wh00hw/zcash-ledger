@@ -40,19 +40,8 @@ const RoomView = ({
     socket,
     linkedWallet,
     walletProvider,
-    onConnectWallet,
-    userAuthType = 'wallet' // Current user's auth type
+    onConnectWallet
 }) => {
-    // Tipping disabled if:
-    // 1. Room creator used social login (can't receive tips) OR
-    // 2. Current user used social login (can't send tips - embedded wallet issues)
-    const isTippingDisabled = currentRoom?.creatorAuthType === 'social' || userAuthType === 'social';
-
-    // Debug: log tipping state
-    useEffect(() => {
-        console.log('[RoomView] creatorAuthType:', currentRoom?.creatorAuthType, 'userAuthType:', userAuthType, 'isTippingDisabled:', isTippingDisabled);
-    }, [currentRoom?.creatorAuthType, userAuthType, isTippingDisabled]);
-
     const tippingPanelRef = React.useRef(null);
     const [tippingButtonElement, setTippingButtonElement] = useState(null);
     const [showLeaveWarning, setShowLeaveWarning] = useState(false);
@@ -137,19 +126,16 @@ const RoomView = ({
                 />
 
                 {/* TIPPING PANEL (renders bottom sheet + manages state) */}
-                {/* Tipping disabled if room creator used social login */}
-                {!isTippingDisabled && (
-                    <TippingPanel
-                        ref={tippingPanelRef}
-                        socket={socket}
-                        roomId={currentRoom?.id}
-                        isOrganizer={isCreator}
-                        linkedWallet={linkedWallet}
-                        walletProvider={walletProvider}
-                        onConnectWallet={onConnectWallet}
-                        onButtonRender={setTippingButtonElement}
-                    />
-                )}
+                <TippingPanel
+                    ref={tippingPanelRef}
+                    socket={socket}
+                    roomId={currentRoom?.id}
+                    isOrganizer={isCreator}
+                    linkedWallet={linkedWallet}
+                    walletProvider={walletProvider}
+                    onConnectWallet={onConnectWallet}
+                    onButtonRender={setTippingButtonElement}
+                />
 
                 {/* Creator Leave Warning Dialog */}
                 <CreatorLeaveWarning

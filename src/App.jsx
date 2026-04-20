@@ -13,7 +13,6 @@ import Logo from './components/Logo';
 import { Device } from 'mediasoup-client';
 import InvitePreview from './components/InvitePreview';
 import HeadphoneWarning from './components/dialogs/HeadphoneWarning';
-import SocialLoginWarning from './components/dialogs/SocialLoginWarning';
 import PersistenceInfoDialog from './components/dialogs/PersistenceInfoDialog';
 import storage from './utils/storage'; // Multi-window test support
 import { Web3ModalProvider } from './context/Web3ModalContext';
@@ -187,7 +186,6 @@ function App() {
   // Login State
   const [isConnecting, setIsConnecting] = useState(false);
   const [showHeadphoneWarning, setShowHeadphoneWarning] = useState(false);
-  const [showSocialWarning, setShowSocialWarning] = useState(false);
   const [pendingJoinAction, setPendingJoinAction] = useState(null);
   const [isConnected, setIsConnected] = useState(false); // Track real-time socket connection
 
@@ -345,11 +343,6 @@ function App() {
         setUsername(response.username);
         setHasIdentity(true);
         setAuthType(authType); // Track auth type in state
-
-        // Show warning for social login users (if not suppressed)
-        if (authType === 'social' && !localStorage.getItem('eavesdrop_suppress_social_warning')) {
-          setShowSocialWarning(true);
-        }
 
         setShowLoginForInvite(false);
         if (invitePreview) setAutoJoinRoomId(invitePreview.room.id);
@@ -1561,7 +1554,6 @@ function App() {
             linkedWallet={address}
             walletProvider={walletProvider}
             onConnectWallet={() => open()}
-            userAuthType={authType}
           />
         )
       }
@@ -1591,12 +1583,6 @@ function App() {
       <HeadphoneWarning
         open={showHeadphoneWarning}
         onClose={handleHeadphoneWarningClose}
-      />
-
-      {/* SOCIAL LOGIN WARNING DIALOG */}
-      <SocialLoginWarning
-        open={showSocialWarning}
-        onClose={() => setShowSocialWarning(false)}
       />
 
       {/* PERSISTENCE INFO DIALOG */}
