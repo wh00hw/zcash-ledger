@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:docs.peer.xyz)"
+      "WebFetch(domain:docs.peer.xyz)",
+      "WebFetch(domain:demo.peer.xyz)"
     ]
   }
 }
