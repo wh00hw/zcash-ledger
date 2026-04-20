@@ -21,11 +21,17 @@ const avalanche = {
 }
 
 // 3. Create a metadata object
+// url MUST match the actual browser origin, otherwise Reown's OAuth popup
+// opens blank (about:blank) because the handshake is rejected.
+const runtimeOrigin = typeof window !== 'undefined' && window.location?.origin
+    ? window.location.origin
+    : 'https://eavesdrop.stream'
+
 const metadata = {
     name: 'Eavesdrop',
     description: 'A safe space for your secrets.',
-    url: 'https://eavesdrop.stream', // origin must match your domain & subdomain
-    icons: ['https://avatars.mywebsite.com/']
+    url: runtimeOrigin,
+    icons: [`${runtimeOrigin}/logo.svg`]
 }
 
 // 4. Create Ethers config
