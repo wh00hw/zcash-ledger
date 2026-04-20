@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { Button, Link, Box } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { AccountBalanceWallet as WalletIcon } from '@mui/icons-material';
-import { useWeb3ModalAccount, useWeb3ModalProvider } from '@web3modal/ethers/react';
+import { useWeb3ModalAccount } from '@web3modal/ethers/react';
 import OnrampDialog from './OnrampDialog';
 
 const AddFundsButton = ({ variant = 'prominent', label, onSuccess, sx }) => {
     const [open, setOpen] = useState(false);
     const { address, chainId } = useWeb3ModalAccount();
-    const { walletProvider } = useWeb3ModalProvider();
 
     const handleClick = (e) => {
         e?.preventDefault?.();
@@ -69,7 +68,6 @@ const AddFundsButton = ({ variant = 'prominent', label, onSuccess, sx }) => {
                 open={open}
                 onClose={() => setOpen(false)}
                 address={address}
-                walletProvider={walletProvider}
                 chainId={chainId}
                 onSuccess={onSuccess}
             />

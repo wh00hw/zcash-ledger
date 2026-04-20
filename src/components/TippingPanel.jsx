@@ -11,7 +11,8 @@ import {
 import FloatingTipButton from './FloatingTipButton';
 import TippingBottomSheet from './TippingBottomSheet';
 import { useTheme, alpha } from '@mui/material/styles';
-import { ensureTippingChain, TIPPING_CHAIN_ID } from '../utils/tippingChain';
+import { useSwitchNetwork, useWeb3ModalAccount } from '@web3modal/ethers/react';
+import { TIPPING_CHAIN_ID, isOnTippingChain } from '../utils/tippingChain';
 
 const TippingPanel = React.forwardRef((
     {
@@ -43,6 +44,17 @@ const TippingPanel = React.forwardRef((
         if (typeof window !== 'undefined' && window.ethereum) return window.ethereum;
         return null;
     }, [walletProvider]);
+
+    const { chainId } = useWeb3ModalAccount();
+    const { switchNetwork } = useSwitchNetwork();
+
+    // Ensures the wallet is on the tipping chain before signing a tx.
+    // Uses Web3Modal's own switchNetwork (works for both WalletConnect and embedded/social wallets)
+    // rather than wallet_switchEthereumChain via EIP-1193 (blocked by the embedded-wallet RPC whitelist).
+    const ensureChain = useCallback(async () => {
+        if (isOnTippingChain(chainId)) return;
+        await switchNetwork(TIPPING_CHAIN_ID);
+    }, [chainId, switchNetwork]);
 
     // EXPOSE METHODS TO PARENT (RoomView)
     React.useImperativeHandle(ref, () => ({
@@ -95,7 +107,7 @@ const TippingPanel = React.forwardRef((
                         setWithdrawStatus('error');
                         return;
                     }
-                    await ensureTippingChain(provider);
+                    await ensureChain();
                     const txHash = await provider.request({
                         method: 'eth_sendTransaction',
                         params: [
@@ -179,7 +191,7 @@ const TippingPanel = React.forwardRef((
                         if (!provider) {
                             throw new Error('No wallet provider available. Please reconnect your wallet.');
                         }
-                        await ensureTippingChain(provider);
+                        await ensureChain();
                         const txHash = await provider.request({
                             method: 'eth_sendTransaction',
                             params: [
@@ -211,7 +223,7 @@ const TippingPanel = React.forwardRef((
                 setTimeout(() => setTxStatus(null), 3000);
             }
         },
-        [socket, roomId, linkedWallet, customAmount, onConnectWallet, getProvider]
+        [socket, roomId, linkedWallet, customAmount, onConnectWallet, getProvider, ensureChain]
     );
 
     const theme = useTheme();

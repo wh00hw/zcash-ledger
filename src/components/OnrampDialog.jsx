@@ -28,6 +28,7 @@ import {
     Launch as LaunchIcon
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
+import { useSwitchNetwork } from '@web3modal/ethers/react';
 import {
     detectEnvironment,
     getExtensionState,
@@ -39,7 +40,6 @@ import {
     PEER_AVAX_TOKEN,
     PEER_DEMO_URL,
     SUPPORTED_CHAIN_ID,
-    SUPPORTED_CHAIN_HEX,
     SUPPORTED_CHAIN_NAME,
     PAYMENT_PLATFORMS,
     FIAT_CURRENCIES
@@ -48,8 +48,9 @@ import { formatAddress } from '../utils/format';
 
 const QUICK_AMOUNTS = ['10', '25', '50'];
 
-const OnrampDialog = ({ open, onClose, address, walletProvider, chainId, onSuccess }) => {
+const OnrampDialog = ({ open, onClose, address, chainId, onSuccess }) => {
     const theme = useTheme();
+    const { switchNetwork } = useSwitchNetwork();
     const [status, setStatus] = useState('checking');
     const [errorMessage, setErrorMessage] = useState('');
     const [amount, setAmount] = useState('10');
@@ -135,33 +136,12 @@ const OnrampDialog = ({ open, onClose, address, walletProvider, chainId, onSucce
     };
 
     const handleSwitchNetwork = async () => {
-        if (!walletProvider) {
-            setErrorMessage('Wallet provider not available.');
-            return;
-        }
         setSwitching(true);
+        setErrorMessage('');
         try {
-            await walletProvider.request({
-                method: 'wallet_switchEthereumChain',
-                params: [{ chainId: SUPPORTED_CHAIN_HEX }]
-            });
+            await switchNetwork(SUPPORTED_CHAIN_ID);
         } catch (err) {
-            if (err?.code === 4902) {
-                try {
-                    await walletProvider.request({
-                        method: 'wallet_addEthereumChain',
-                        params: [{
-                            chainId: SUPPORTED_CHAIN_HEX,
-                            chainName: 'Avalanche C-Chain',
-                            nativeCurrency: { name: 'AVAX', symbol: 'AVAX', decimals: 18 },
-                            rpcUrls: ['https://api.avax.network/ext/bc/C/rpc'],
-                            blockExplorerUrls: ['https://snowtrace.io']
-                        }]
-                    });
-                } catch (addErr) {
-                    setErrorMessage('Could not add Avalanche network. Please switch manually in your wallet.');
-                }
-            } else if (err?.code !== 4001) {
+            if (err?.code !== 4001) {
                 setErrorMessage('Could not switch network. Please switch manually in your wallet.');
             }
         } finally {
@@ -738,6 +718,7 @@ const OnrampDialog = ({ open, onClose, address, walletProvider, chainId, onSucce
         <Dialog
             open={open}
             onClose={resetAndClose}
+            sx={{ zIndex: 1500 }}
             PaperProps={{
                 sx: {
                     borderRadius: 3,

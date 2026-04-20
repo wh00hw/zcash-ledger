@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile.dev
       args:
         - VITE_SERVER_URL=http://localhost:3000
-        - VITE_WALLETCONNECT_PROJECT_ID=${VITE_WALLETCONNECT_PROJECT_ID}
+        - VITE_WALLETCONNECT_PROJECT_ID=79d2bdd549180b8055d0ed48768a42fd
     container_name: eavesdrop_app_dev
     restart: unless-stopped
     network_mode: host
@@ -18,7 +18,7 @@ services:
       - MEDIASOUP_MIN_PORT=4000
       - MEDIASOUP_MAX_PORT=4999
       - JWT_SECRET=${JWT_SECRET:-dev-secret}
-      - TIPPING_CONTRACT_ADDRESS=${TIPPING_CONTRACT_ADDRESS}
+      - TIPPING_CONTRACT_ADDRESS=0x1af620b33652F212A4CA810AE6c299d0A7FC6488
       - AVAX_RPC_URL=${AVAX_RPC_URL:-https://api.avax-test.network/ext/bc/C/rpc}
       - VITE_SERVER_URL=http://localhost:3000
 
